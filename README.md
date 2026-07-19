@@ -250,4 +250,4 @@ To evolve this from a production MVP into an advanced, operable platform:
 
 ## License
 
-For demonstration / learning use. Add an explicit license before distributing.
+For demonstration / learning use.
