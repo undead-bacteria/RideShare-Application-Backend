@@ -1,0 +1,27 @@
+# Production profile — activate with SPRING_PROFILES_ACTIVE=prod
+# (or --spring.profiles.active=prod). Secrets come from environment variables.
+
+server:
+  # Trust X-Forwarded-* headers when running behind a reverse proxy / LB
+  # so the app learns the real client IP and that traffic is HTTPS.
+  forward-headers-strategy: framework
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway; never auto-mutate in prod
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    com.rideshare_backend: WARN
+    org.springframework.security: WARN
+
+app:
+  cors:
+    # Explicit frontend origins only — never "*" in production.
+    allowed-origins: ${ALLOWED_ORIGINS}

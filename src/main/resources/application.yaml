@@ -1,0 +1,45 @@
+# RideShare Application Configuration
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+
+spring:
+  application:
+    name: rideshare-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/rideshare_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:your_password_here}
+    driver-class-name: org.postgresql.Driver
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations, not Hibernate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Flyway manages the schema. Runs before Hibernate validation on startup.
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+# JWT Configuration
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    # Comma-separated list of frontend origins allowed to call the API / open WebSockets
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}
+
+# Logging
+logging:
+  level:
+    com.rideshare_backend: INFO
+    org.springframework.security: INFO
